@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO 벤더 비교 — ONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --sand:    #F7F4EF;
+  --paper:   #FDFCFA;
+  --stone:   #EDEAE3;
+  --ink:     #1A1814;
+  --ink2:    #3D3A35;
+  --ghost:   #8C897F;
+  --rule:    #E2DDD6;
+  --otsv:    #2563EB; --otsv-bg: #EFF6FF;
+  --lgcns:   #DC2626; --lgcns-bg:#FFF1F2;
+  --fpd:     #059669; --fpd-bg:  #ECFDF5;
+  --cit:     #7C3AED; --cit-bg:  #F5F3FF;
+  --warn:    #D97706; --warn-bg: #FFFBEB;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--sand); color: var(--ink);
+  min-height: 100vh; -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 40px;
+  display: flex; align-items: center;
+  justify-content: space-between; height: 56px;
+}
+.nav-brand {
+  font-weight: 800; font-size: 13.5px;
+  color: var(--ink); display: flex; align-items: center; gap: 8px;
+}
+.nav-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: #DC2626; flex-shrink: 0; }
+.nav-tabs { display: flex; gap: 2px; background: var(--stone); border-radius: 8px; padding: 3px; }
+.nav-tab {
+  padding: 6px 13px; border-radius: 6px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; border: none;
+  background: transparent; color: var(--ghost);
+  transition: all .15s; font-family: 'Noto Sans KR', sans-serif;
+}
+.nav-tab.active { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.nav-tab:hover:not(.active) { color: var(--ink2); }
+.nav-meta { font-size: 11px; color: var(--ghost); }
+
+/* SECTIONS */
+.section { display: none; max-width: 1160px; margin: 0 auto; padding: 44px 40px 80px; }
+.section.active { display: block; animation: fadeUp .25s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* HEADING */
+.page-heading { margin-bottom: 36px; }
+.kicker { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ghost); margin-bottom: 8px; }
+.page-heading h2 { font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -0.3px; }
+.page-heading p { margin-top: 8px; font-size: 13.5px; color: var(--ghost); line-height: 1.6; }
+
+/* VENDOR CARDS */
+.vendor-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 32px; }
+.vcard {
+  background: var(--paper); border: 1.5px solid var(--rule);
+  border-radius: 14px; padding: 20px 18px 16px;
+  position: relative; overflow: hidden;
+  transition: box-shadow .2s, border-color .2s;
+}
+.vcard:hover { box-shadow: 0 6px 28px rgba(0,0,0,.07); border-color: #c8c3ba; }
+.vcard::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; }
+.vcard.otsv::after  { background: var(--otsv); }
+.vcard.lgcns::after { background: var(--lgcns); }
+.vcard.fpd::after   { background: var(--fpd); }
+.vcard.cit::after   { background: var(--cit); }
+.vcard-name { font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+.otsv  .vcard-name { color: var(--otsv); }
+.lgcns .vcard-name { color: var(--lgcns); }
+.fpd   .vcard-name { color: var(--fpd); }
+.cit   .vcard-name { color: var(--cit); }
+.vcard-type   { font-size: 10.5px; color: var(--ghost); margin-bottom: 14px; line-height: 1.4; }
+.vcard-price  { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+.vcard-period { font-size: 10.5px; color: var(--ghost); margin-bottom: 12px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+.tag-g  { background: var(--fpd-bg);   color: var(--fpd); }
+.tag-r  { background: var(--lgcns-bg); color: var(--lgcns); }
+.tag-b  { background: var(--otsv-bg);  color: var(--otsv); }
+.tag-p  { background: var(--cit-bg);   color: var(--cit); }
+.tag-y  { background: var(--warn-bg);  color: var(--warn); }
+.tag-gr { background: var(--stone);    color: var(--ghost); }
+
+/* TABLE */
+.table-wrap { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.ctable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ctable th {
+  padding: 12px 15px; font-size: 10px; font-weight: 700;
+  letter-spacing: .6px; text-transform: uppercase;
+  color: var(--ghost); background: var(--sand);
+  border-bottom: 1px solid var(--rule); text-align: left;
+}
+.ctable th:first-child { width: 170px; }
+.ctable th.h-otsv  { color: var(--otsv); }
+.ctable th.h-lgcns { color: var(--lgcns); }
+.ctable th.h-fpd   { color: var(--fpd); }
+.ctable th.h-cit   { color: var(--cit); }
+.ctable td { padding: 12px 15px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.6; font-size: 12px; }
+.ctable tr:last-child td { border-bottom: none; }
+.ctable tr:hover td { background: #FAFAF7; }
+.row-label { font-weight: 700; color: var(--ink2); font-size: 12px; }
+.row-sub   { font-size: 10px; color: var(--ghost); margin-top: 2px; font-family: 'DM Mono', monospace; }
+.chip { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 4px; }
+.chip-g  { background: var(--fpd-bg);   color: var(--fpd); }
+.chip-r  { background: var(--lgcns-bg); color: var(--lgcns); }
+.chip-b  { background: var(--otsv-bg);  color: var(--otsv); }
+.chip-y  { background: var(--warn-bg);  color: var(--warn); }
+.chip-gr { background: var(--stone);    color: var(--ghost); }
+
+/* SCORES */
+.score-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.score-card { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 14px; padding: 20px 18px; transition: box-shadow .2s; }
+.score-card:hover { box-shadow: 0 6px 22px rgba(0,0,0,.07); }
+.score-card-title { font-size: 14px; font-weight: 800; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.score-row { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+.score-row:last-child { margin-bottom: 0; }
+.score-lbl { font-size: 10.5px; color: var(--ghost); width: 82px; flex-shrink: 0; }
+.bar-bg    { flex: 1; height: 5px; background: var(--stone); border-radius: 3px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 3px; width: 0%; transition: width .9s cubic-bezier(.16,1,.3,1); }
+.score-num { font-size: 10.5px; font-weight: 700; width: 24px; text-align: right; }
+
+/* PROS CONS */
+.pc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.pc-card { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.pc-head { padding: 12px 15px; display: flex; align-items: center; gap: 8px; }
+.pc-dot  { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.pc-name { font-size: 13px; font-weight: 800; }
+.pc-sec-label { font-size: 9.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; padding: 7px 15px 5px; }
+.pros-label { color: var(--fpd);   background: var(--fpd-bg); }
+.cons-label { color: var(--lgcns); background: var(--lgcns-bg); }
+.pc-list { list-style: none; }
+.pc-list li { padding: 7px 15px; font-size: 11px; color: var(--ink2); border-bottom: 1px solid var(--rule); display: flex; gap: 7px; align-items: flex-start; line-height: 1.5; }
+.pc-list li:last-child { border-bottom: none; }
+.arrow      { flex-shrink: 0; font-size: 9.5px; margin-top: 2px; }
+.pros-arrow { color: var(--fpd); }
+.cons-arrow { color: var(--lgcns); }
+
+/* COST */
+.cost-list { display: flex; flex-direction: column; gap: 10px; }
+.cost-row {
+  background: var(--paper); border: 1.5px solid var(--rule);
+  border-radius: 12px; padding: 15px 20px;
+  display: grid; grid-template-columns: 210px 1fr 170px;
+  align-items: center; gap: 20px; transition: box-shadow .2s;
+}
+.cost-row:hover { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.cost-name     { font-size: 13.5px; font-weight: 800; }
+.cost-sub      { font-size: 10.5px; color: var(--ghost); margin-top: 2px; }
+.cost-bar-bg   { height: 7px; background: var(--stone); border-radius: 4px; overflow: hidden; }
+.cost-bar-fill { height: 100%; border-radius: 4px; width: 0%; transition: width 1.1s cubic-bezier(.16,1,.3,1); }
+.cost-amount   { font-size: 15px; font-weight: 800; text-align: right; }
+.cost-period   { font-size: 10px; color: var(--ghost); text-align: right; margin-top: 2px; }
+
+/* RECOMMENDATION */
+.rec-hero {
+  background: linear-gradient(135deg,#ECFDF5,#F0FDF4 50%,#F7FEE7);
+  border: 1.5px solid #A7F3D0; border-radius: 18px;
+  padding: 32px 36px; margin-bottom: 18px;
+  position: relative; overflow: hidden;
+}
+.rec-hero::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle,rgba(5,150,105,.07),transparent 70%);
+  border-radius: 50%;
+}
+.rec-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--fpd); margin-bottom: 8px; }
+.rec-title { font-size: 24px; font-weight: 800; color: var(--ink); margin-bottom: 5px; letter-spacing: -0.2px; }
+.rec-sub   { font-size: 13px; color: var(--ghost); margin-bottom: 22px; line-height: 1.6; }
+.rec-combo { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+.rec-vtag  { padding: 7px 18px; border-radius: 7px; font-size: 13px; font-weight: 700; }
+.rec-plus  { font-size: 18px; color: var(--ghost); }
+.rec-rationale { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.rat-item { background: rgba(255,255,255,.72); border: 1px solid rgba(167,243,208,.5); border-radius: 10px; padding: 13px 14px; font-size: 11.5px; color: var(--ink2); line-height: 1.6; display: flex; gap: 8px; }
+.rat-arrow { color: var(--fpd); font-size: 11px; flex-shrink: 0; margin-top: 3px; }
+
+.rec-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.rec-card2 { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 14px; padding: 22px 24px; }
+.rec-card2.alt { background: linear-gradient(135deg,#EFF6FF,var(--paper)); border-color: #BFDBFE; }
+.rc2-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--otsv); margin-bottom: 7px; }
+.rc2-title { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+.rc2-sub   { font-size: 12px; color: var(--ghost); margin-bottom: 14px; line-height: 1.6; }
+.rc2-roles { display: flex; flex-direction: column; gap: 7px; }
+.rc2-role  { background: var(--sand); border-radius: 8px; padding: 9px 12px; font-size: 11.5px; color: var(--ink2); display: flex; gap: 9px; border-left: 3px solid var(--rule); line-height: 1.5; }
+.rc2-role .rl { font-weight: 700; flex-shrink: 0; }
+.rc2-cost  { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--rule); font-size: 11px; color: var(--ghost); line-height: 1.6; }
+.rc2-cost span { color: var(--ink); font-weight: 700; }
+
+.caution-box { background: var(--warn-bg); border: 1.5px solid #FCD34D; border-radius: 12px; padding: 16px 20px; font-size: 12px; color: #92400E; line-height: 1.7; }
+.caution-box strong { color: var(--warn); }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ghost); margin-bottom: 14px; }
+
+/* CHALLENGE CARDS */
+.challenge-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 0; }
+.challenge-card { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 14px; padding: 24px 22px; position: relative; overflow: hidden; }
+.challenge-num { font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+.challenge-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; line-height: 1.3; }
+.challenge-desc { font-size: 11.5px; color: var(--ghost); line-height: 1.7; }
+.challenge-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.ch1::before { background: var(--lgcns); }
+.ch2::before { background: var(--warn); }
+.ch3::before { background: var(--fpd); }
+
+footer { border-top: 1px solid var(--rule); padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; max-width: 1160px; margin: 0 auto; font-size: 11px; color: var(--ghost); }
+
+@media (max-width: 900px) {
+  .vendor-strip,.score-grid,.pc-grid { grid-template-columns: repeat(2,1fr); }
+  .rec-rationale,.rec-grid2,.challenge-grid { grid-template-columns: 1fr; }
+  .cost-row { grid-template-columns: 1fr; }
+  nav { padding: 0 16px; }
+  .nav-meta { display: none; }
+  .section { padding: 28px 16px 60px; }
+  footer { padding: 20px 16px; flex-direction: column; gap: 6px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><div class="dot"></div>ONE · SEO 벤더 비교</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('overview',this)">개요</button>
+    <button class="nav-tab" onclick="show('scope',this)">스코프</button>
+    <button class="nav-tab" onclick="show('scores',this)">평가 점수</button>
+    <button class="nav-tab" onclick="show('proscons',this)">강점/약점</button>
+    <button class="nav-tab" onclick="show('cost',this)">비용</button>
+    <button class="nav-tab" onclick="show('recommend',this)">추천</button>
+  </div>
+  <div class="nav-meta">벤더 4개 · 2026 · Confidential</div>
+</nav>
+
+<!-- 개요 -->
+<div id="overview" class="section active">
+  <div class="page-heading">
+    <div class="kicker">SEO 벤더 평가 · ONE 2026</div>
+    <h2>4개 벤더, 하나의 결정.</h2>
+    <p>OTSV, LG CNS, First Page Digital, CI&amp;T의 스코프·역량·비용을 종합 비교합니다.</p>
+  </div>
+
+  <div class="vendor-strip">
+    <div class="vcard otsv">
+      <div class="vcard-name">OTSV</div>
+      <div class="vcard-type">In-house 기술팀</div>
+      <div class="vcard-price">내부 비용</div>
+      <div class="vcard-period">BAU · 별도 예산 없음</div>
+      <div class="tag-row">
+        <span class="tag tag-b">Technical SEO ✓</span>
+        <span class="tag tag-r">Content SEO ✗</span>
+        <span class="tag tag-y">GEO △</span>
+        <span class="tag tag-y">Redirect △</span>
+      </div>
+    </div>
+    <div class="vcard lgcns">
+      <div class="vcard-name">LG CNS</div>
+      <div class="vcard-type">2차 제안 · Strategy Consulting</div>
+      <div class="vcard-price">USD $225,291</div>
+      <div class="vcard-period">6개월 · GST 별도 · 5% 할인 적용</div>
+      <div class="tag-row">
+        <span class="tag tag-y">GEO △ (전략만)</span>
+        <span class="tag tag-y">구현 없음</span>
+        <span class="tag tag-gr">콘텐츠 작성 없음</span>
+      </div>
+    </div>
+    <div class="vcard fpd">
+      <div class="vcard-name">First Page Digital</div>
+      <div class="vcard-type">신규 벤더 · Full-service SEO Agency</div>
+      <div class="vcard-price">SGD $9,200/월</div>
+      <div class="vcard-period">12개월 + Migration SGD $8,500 one-off</div>
+      <div class="tag-row">
+        <span class="tag tag-g">Content SEO ✓✓</span>
+        <span class="tag tag-g">GEO ✓</span>
+        <span class="tag tag-g">Link Building ✓</span>
+        <span class="tag tag-g">Migration ✓</span>
+      </div>
+    </div>
+    <div class="vcard cit">
+      <div class="vcard-name">CI&amp;T</div>
+      <div class="vcard-type">현 웹관리 벤더 · Dev-Heavy</div>
+      <div class="vcard-price">USD $38,880</div>
+      <div class="vcard-period">3개월 · Unicorn SEO 최적화 · 확정</div>
+      <div class="tag-row">
+        <span class="tag tag-p">Technical SEO ✓✓</span>
+        <span class="tag tag-p">Migration ✓✓</span>
+        <span class="tag tag-p">사이트 이해도 최고</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="eyebrow" style="margin-bottom:16px">핵심 과제 3가지</div>
+  <div class="challenge-grid" style="margin-bottom:32px">
+    <div class="challenge-card ch1">
+      <div class="challenge-num" style="color:var(--lgcns)">01</div>
+      <div class="challenge-title">Content SEO 실행력 부재</div>
+      <div class="challenge-desc">Lester 혼자 모든 콘텐츠 리뷰 불가. SEO 최적화된 콘텐츠를 효율적으로 생산·관리하는 체계가 필요합니다.</div>
+    </div>
+    <div class="challenge-card ch2">
+      <div class="challenge-num" style="color:var(--warn)">02</div>
+      <div class="challenge-title">Legacy → Unicorn 마이그레이션</div>
+      <div class="challenge-desc">301 Redirect 실패 시 기존 검색 랭킹 손실. 트래픽 급락 위험 — 전문적인 URL 매핑 전략이 필수입니다.</div>
+    </div>
+    <div class="challenge-card ch3">
+      <div class="challenge-num" style="color:var(--fpd)">03</div>
+      <div class="challenge-title">GEO / AI Search 대응</div>
+      <div class="challenge-desc">ONE GEO Score 9 vs 경쟁사 15~24. LLM 트래픽 YoY 362% 증가 중 — AI 검색 가시성 격차가 심각합니다.</div>
+    </div>
+  </div>
+
+  <div class="eyebrow">종합 비교표</div>
+  <div class="table-wrap">
+    <table class="ctable">
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th class="h-otsv">OTSV</th>
+          <th class="h-lgcns">LG CNS</th>
+          <th class="h-fpd">First Page Digital</th>
+          <th class="h-cit">CI&amp;T</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="row-label">역할</div></td><td>In-house 플랫폼 오너</td><td>SEO 전략 컨설팅</td><td>Full-service SEO 에이전시</td><td>웹 개발 + SEO 구현</td></tr>
+        <tr>
+          <td><div class="row-label">Technical SEO</div><div class="row-sub">구현 포함 여부</div></td>
+          <td><span class="chip chip-g">직접 구현</span><br>Sitemap, Schema, SSR/CSR, Core Web Vitals, URL 구조</td>
+          <td><span class="chip chip-y">가이드만</span><br>Audit + How-to 제공. 구현은 OTSV</td>
+          <td><span class="chip chip-y">컨설턴시</span><br>Audit + 가이드. ONE dev팀이 구현</td>
+          <td><span class="chip chip-g">직접 구현</span><br>Crawl, canonical, hreflang, rendering, CWV 전범위</td>
+        </tr>
+        <tr>
+          <td><div class="row-label">Content SEO</div><div class="row-sub">실제 콘텐츠 제작?</div></td>
+          <td><span class="chip chip-r">스코프 밖</span><br>외부 전문가 필요하다고 명시</td>
+          <td><span class="chip chip-y">전략만</span><br>GEO 키워드 가이드만 — 작성 없음</td>
+          <td><span class="chip chip-g">직접 제작</span><br>연 60~100 크레딧. 서비스 페이지·블로그·정보성 콘텐츠</td>
+          <td><span class="chip chip-y">제한적</span><br>Top 20 페이지만. 메타/헤딩/바디 최적화</td>
+        </tr>
+        <tr>
+          <td><div class="row-label">GEO / AI Search</div><div class="row-sub">구체성</div></td>
+          <td><span class="chip chip-y">Foundation만</span><br>GEO/AEO 준비 언급 — 실행 계획 없음</td>
+          <td><span class="chip chip-y">전략만 △</span><br>LLM 트래픽 362% YoY 데이터 제시. GEO 체크리스트 + A/B 테스트 — 구현 없음</td>
+          <td><span class="chip chip-g">실행 가능</span><br>NexSEO — AI 프롬프트 50개 트래킹, AI 가시성 대시보드. SingSaver 케이스 스터디</td>
+          <td><span class="chip chip-y">부분적</span><br>FAQ Schema 수준. 구조적 최적화만</td>
+        </tr>
+        <tr>
+          <td><div class="row-label">301 Redirect / Migration</div><div class="row-sub">Legacy → Unicorn</div></td>
+          <td><span class="chip chip-g">BAU 처리</span></td>
+          <td><span class="chip chip-y">가이드만</span><br>301 URL 매핑 가이드 제공. OTSV가 구현</td>
+          <td><span class="chip chip-g">포함</span><br>SGD $8,500 one-off (2개월). Pre/Go-live/Post-live 3단계</td>
+          <td><span class="chip chip-g">가장 상세</span><br>패턴 기반 자동화, zero-hop redirection, 100% URL 커버리지</td>
+        </tr>
+        <tr>
+          <td><div class="row-label">콘텐츠 효율화</div><div class="row-sub">Lester 부담 경감</div></td>
+          <td><span class="chip chip-r">해결 안됨</span></td>
+          <td><span class="chip chip-y">부분적</span><br>전략 가이드만 — 부담 그대로</td>
+          <td><span class="chip chip-g">직접 제작</span><br>FPD가 작성 → Lester는 검수만. E-E-A-T 전문가 인터뷰 포함</td>
+          <td><span class="chip chip-y">제한적</span><br>Top 20 페이지만. 신규 콘텐츠 없음</td>
+        </tr>
+        <tr>
+          <td><div class="row-label">Link Building</div></td>
+          <td><span class="chip chip-r">없음</span></td>
+          <td><span class="chip chip-r">없음</span></td>
+          <td><span class="chip chip-g">포함</span><br>연 160~250 크레딧. Maritime niche 타겟팅</td>
+          <td><span class="chip chip-r">없음</span></td>
+        </tr>
+        <tr>
+          <td><div class="row-label">타임라인</div></td>
+          <td>FY2026 BAU</td>
+          <td>6개월</td>
+          <td>12개월 캠페인 + Migration 2개월</td>
+          <td>3개월 (Pre + Post-launch)</td>
+        </tr>
+        <tr>
+          <td><div class="row-label">비용</div></td>
+          <td style="color:var(--otsv);font-weight:700">내부 비용</td>
+          <td style="color:var(--lgcns);font-weight:700">USD $225,291<br><span style="font-size:10.5px;color:var(--ghost);font-weight:400">6개월 · GST 별도</span></td>
+          <td style="color:var(--fpd);font-weight:700">SGD ~$118,900/년<br><span style="font-size:10.5px;color:var(--ghost);font-weight:400">$9,200/월 × 12 + $8,500 Migration</span></td>
+          <td style="color:var(--cit);font-weight:700">USD $38,880<br><span style="font-size:10.5px;color:var(--ghost);font-weight:400">3개월 프로젝트 · 확정</span></td>
+        </tr>
+        <tr>
+          <td><div class="row-label">사이트 이해도</div></td>
+          <td><span class="chip chip-g">최고</span> 내부팀</td>
+          <td><span class="chip chip-g">높음</span> 기존 협업 경험</td>
+          <td><span class="chip chip-y">중간</span> 신규, 사전 분석 상세</td>
+          <td><span class="chip chip-g">최고</span> 현재 사이트 관리팀</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 스코프 -->
+<div id="scope" class="section">
+  <div class="page-heading"><div class="kicker">스코프 매트릭스</div><h2>각 벤더가 커버하는 범위.</h2><p>SEO 워크스트림별 커버리지 및 수행 방식 상세 비교</p></div>
+  <div class="table-wrap">
+    <table class="ctable">
+      <thead><tr><th>SEO 항목</th><th class="h-otsv">OTSV</th><th class="h-lgcns">LG CNS</th><th class="h-fpd">FPD</th><th class="h-cit">CI&amp;T</th></tr></thead>
+      <tbody>
+        <tr><td><div class="row-label">Sitemap / Robots.txt</div></td><td><span class="chip chip-g">구현</span></td><td><span class="chip chip-y">가이드</span></td><td><span class="chip chip-y">Audit + 가이드</span></td><td><span class="chip chip-g">구현</span></td></tr>
+        <tr><td><div class="row-label">Schema / Structured Data</div></td><td><span class="chip chip-g">구현</span></td><td><span class="chip chip-y">가이드</span></td><td><span class="chip chip-y">가이드</span></td><td><span class="chip chip-g">구현</span></td></tr>
+        <tr><td><div class="row-label">Core Web Vitals (LCP, CLS)</div></td><td><span class="chip chip-g">구현</span></td><td><span class="chip chip-y">모니터링</span></td><td><span class="chip chip-y">Audit</span></td><td><span class="chip chip-g">구현</span></td></tr>
+        <tr><td><div class="row-label">SSR / CSR 렌더링</div></td><td><span class="chip chip-g">구현</span></td><td><span class="chip chip-gr">해당 없음</span></td><td><span class="chip chip-gr">해당 없음</span></td><td><span class="chip chip-g">구현</span></td></tr>
+        <tr><td><div class="row-label">Hreflang / 다국어</div></td><td><span class="chip chip-y">미언급</span></td><td><span class="chip chip-y">가이드</span></td><td><span class="chip chip-y">Audit + 가이드</span></td><td><span class="chip chip-g">구현</span></td></tr>
+        <tr><td><div class="row-label">키워드 리서치</div></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-y">GEO 키워드만</span></td><td><span class="chip chip-g">300 키워드</span></td><td><span class="chip chip-y">Intent 분석</span></td></tr>
+        <tr><td><div class="row-label">콘텐츠 작성 (블로그/서비스 페이지)</div></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-g">연 60~100개</span></td><td><span class="chip chip-r">없음</span></td></tr>
+        <tr><td><div class="row-label">AI 가시성 트래킹</div></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-y">전략만</span></td><td><span class="chip chip-g">대시보드 제공</span></td><td><span class="chip chip-r">없음</span></td></tr>
+        <tr><td><div class="row-label">경쟁사 분석</div></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-g">Maersk 벤치마킹</span></td><td><span class="chip chip-g">Ahrefs 기반 상세</span></td><td><span class="chip chip-r">없음</span></td></tr>
+        <tr><td><div class="row-label">모니터링 / 정기 리포트</div></td><td><span class="chip chip-y">기술 KPI만</span></td><td><span class="chip chip-g">월간 SEO 모니터링</span></td><td><span class="chip chip-g">월간 + 분기 리포트</span></td><td><span class="chip chip-y">Post-launch 4~6주</span></td></tr>
+        <tr><td><div class="row-label">301 Redirect 커버리지</div></td><td><span class="chip chip-g">BAU</span></td><td><span class="chip chip-y">가이드만</span></td><td><span class="chip chip-g">Pre/Go/Post-live</span></td><td><span class="chip chip-g">패턴 자동화</span></td></tr>
+        <tr><td><div class="row-label">Link Building</div></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-r">없음</span></td><td><span class="chip chip-g">Maritime niche 아웃리치</span></td><td><span class="chip chip-r">없음</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 평가 점수 -->
+<div id="scores" class="section">
+  <div class="page-heading"><div class="kicker">평가 점수</div><h2>6개 항목 기준 평가.</h2><p>5점 만점 · 제안서 깊이, 실행 역량, ONE의 우선순위와의 관련성 기준</p></div>
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--otsv)">OTSV</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="90"></div></div><span class="score-num" style="color:var(--otsv)">4.5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="0"></div></div><span class="score-num" style="color:var(--ghost)">0</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="20"></div></div><span class="score-num" style="color:var(--otsv)">1</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="80"></div></div><span class="score-num" style="color:var(--otsv)">4</span></div>
+      <div class="score-row"><span class="score-lbl">비용 효율</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="100"></div></div><span class="score-num" style="color:var(--otsv)">5</span></div>
+      <div class="score-row"><span class="score-lbl">사이트 이해도</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="100"></div></div><span class="score-num" style="color:var(--otsv)">5</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--lgcns)">LG CNS</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="50"></div></div><span class="score-num" style="color:var(--lgcns)">2.5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="40"></div></div><span class="score-num" style="color:var(--lgcns)">2</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="50"></div></div><span class="score-num" style="color:var(--lgcns)">2.5</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="40"></div></div><span class="score-num" style="color:var(--lgcns)">2</span></div>
+      <div class="score-row"><span class="score-lbl">비용 효율</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="20"></div></div><span class="score-num" style="color:var(--lgcns)">1</span></div>
+      <div class="score-row"><span class="score-lbl">사이트 이해도</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="80"></div></div><span class="score-num" style="color:var(--lgcns)">4</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--fpd)">First Page Digital</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="70"></div></div><span class="score-num" style="color:var(--fpd)">3.5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="100"></div></div><span class="score-num" style="color:var(--fpd)">5</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="80"></div></div><span class="score-num" style="color:var(--fpd)">4</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="70"></div></div><span class="score-num" style="color:var(--fpd)">3.5</span></div>
+      <div class="score-row"><span class="score-lbl">비용 효율</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="80"></div></div><span class="score-num" style="color:var(--fpd)">4</span></div>
+      <div class="score-row"><span class="score-lbl">사이트 이해도</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="50"></div></div><span class="score-num" style="color:var(--fpd)">2.5</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--cit)">CI&amp;T</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="100"></div></div><span class="score-num" style="color:var(--cit)">5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="40"></div></div><span class="score-num" style="color:var(--cit)">2</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="40"></div></div><span class="score-num" style="color:var(--cit)">2</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="100"></div></div><span class="score-num" style="color:var(--cit)">5</span></div>
+      <div class="score-row"><span class="score-lbl">비용 효율</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="70"></div></div><span class="score-num" style="color:var(--cit)">3.5</span></div>
+      <div class="score-row"><span class="score-lbl">사이트 이해도</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="100"></div></div><span class="score-num" style="color:var(--cit)">5</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 강점/약점 -->
+<div id="proscons" class="section">
+  <div class="page-heading"><div class="kicker">강점 / 약점</div><h2>각 벤더가 잘하는 것, 부족한 것.</h2></div>
+  <div class="pc-grid">
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--otsv-bg)"><div class="pc-dot" style="background:var(--otsv)"></div><div class="pc-name" style="color:var(--otsv)">OTSV</div></div>
+      <div class="pc-sec-label pros-label">강점</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>Technical SEO 전범위 직접 구현</li>
+        <li><span class="arrow pros-arrow">↑</span>플랫폼 구조 완벽 이해 — 온보딩 불필요</li>
+        <li><span class="arrow pros-arrow">↑</span>추가 외부 비용 없음</li>
+        <li><span class="arrow pros-arrow">↑</span>RACI 체계 명확히 제시</li>
+        <li><span class="arrow pros-arrow">↑</span>SEO를 BAU 릴리즈에 내재화</li>
+      </ul>
+      <div class="pc-sec-label cons-label">약점</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Content SEO 스코프 밖으로 명시</li>
+        <li><span class="arrow cons-arrow">↓</span>SEO 스페셜리스트 없음 — 기술팀 시각만</li>
+        <li><span class="arrow cons-arrow">↓</span>GEO 실행 계획 없음</li>
+        <li><span class="arrow cons-arrow">↓</span>키워드 리서치 · 경쟁사 분석 없음</li>
+      </ul>
+    </div>
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--lgcns-bg)"><div class="pc-dot" style="background:var(--lgcns)"></div><div class="pc-name" style="color:var(--lgcns)">LG CNS</div></div>
+      <div class="pc-sec-label pros-label">강점</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>GEO 필요성 데이터로 가장 잘 설득 (LLM 362% YoY)</li>
+        <li><span class="arrow pros-arrow">↑</span>경쟁사 대비 GEO 격차 명확히 제시</li>
+        <li><span class="arrow pros-arrow">↑</span>GEO 체크리스트 + A/B 테스트 방법론</li>
+        <li><span class="arrow pros-arrow">↑</span>기존 협업 — ONE 맥락 이해</li>
+      </ul>
+      <div class="pc-sec-label cons-label">약점</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>비용 최고 ($225K / 6개월)</li>
+        <li><span class="arrow cons-arrow">↓</span>전략만 — 구현 전부 OTSV 몫</li>
+        <li><span class="arrow cons-arrow">↓</span>콘텐츠 작성 없음 — Lester 부담 그대로</li>
+        <li><span class="arrow cons-arrow">↓</span>301 Redirect 구현 지원 없음</li>
+        <li><span class="arrow cons-arrow">↓</span>Link building 없음</li>
+      </ul>
+    </div>
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--fpd-bg)"><div class="pc-dot" style="background:var(--fpd)"></div><div class="pc-name" style="color:var(--fpd)">First Page Digital</div></div>
+      <div class="pc-sec-label pros-label">강점</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>콘텐츠 직접 제작 — Lester 부담 실질적 해결</li>
+        <li><span class="arrow pros-arrow">↑</span>유일하게 Link Building 포함</li>
+        <li><span class="arrow pros-arrow">↑</span>NexSEO로 AI 검색 가시성 트래킹 + 실행</li>
+        <li><span class="arrow pros-arrow">↑</span>GEO 실적 입증 (SingSaver 케이스 스터디)</li>
+        <li><span class="arrow pros-arrow">↑</span>Migration 별도 one-off로 명확히 구분</li>
+        <li><span class="arrow pros-arrow">↑</span>비용 대비 가장 넓은 서비스 범위</li>
+      </ul>
+      <div class="pc-sec-label cons-label">약점</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Technical 구현 — ONE dev팀 필요</li>
+        <li><span class="arrow cons-arrow">↓</span>해운 도메인 전문성 검증 필요</li>
+        <li><span class="arrow cons-arrow">↓</span>신규 벤더 — 사이트 학습 기간 필요</li>
+      </ul>
+    </div>
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--cit-bg)"><div class="pc-dot" style="background:var(--cit)"></div><div class="pc-name" style="color:var(--cit)">CI&amp;T</div></div>
+      <div class="pc-sec-label pros-label">강점</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>현재 사이트 관리팀 — 지식 격차 없음</li>
+        <li><span class="arrow pros-arrow">↑</span>301 Redirect 가장 상세 (패턴 자동화)</li>
+        <li><span class="arrow pros-arrow">↑</span>Technical SEO 구현 범위 가장 넓음</li>
+        <li><span class="arrow pros-arrow">↑</span>SSR/CSR 렌더링 직접 처리</li>
+        <li><span class="arrow pros-arrow">↑</span>Unicorn Migration 리스크 최소화</li>
+        <li><span class="arrow pros-arrow">↑</span>경쟁력 있는 견적: USD $38,880 (3개월)</li>
+      </ul>
+      <div class="pc-sec-label cons-label">약점</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Content SEO Top 20 페이지만</li>
+        <li><span class="arrow cons-arrow">↓</span>GEO 전략 미흡 (FAQ Schema 수준)</li>
+        <li><span class="arrow cons-arrow">↓</span>Link building 없음</li>
+        <li><span class="arrow cons-arrow">↓</span>3개월 scope — 장기 SEO 성장 불확실</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 비용 -->
+<div id="cost" class="section">
+  <div class="page-heading"><div class="kicker">비용 비교</div><h2>벤더별 투자 규모.</h2><p>외부 벤더 비용 기준. GST 별도.</p></div>
+  <div class="cost-list">
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--lgcns)">LG CNS</div><div class="cost-sub">6개월 프로젝트 · 5% 할인 적용</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--lgcns)" data-w="100"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--lgcns)">USD $225,291</div><div class="cost-period">≈ USD $37,500 / 월</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--fpd)">FPD — Growth Plan</div><div class="cost-sub">12개월 리테이너 · SGD $12,300/월</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--fpd)" data-w="65"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--fpd)">SGD $147,600</div><div class="cost-period">12개월 합계</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--fpd)">FPD — Standard Plan</div><div class="cost-sub">12개월 리테이너 + SGD $8,500 Migration one-off</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--fpd)" data-w="53"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--fpd)">SGD ~$118,900</div><div class="cost-period">범위 대비 최고 가성비</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--cit)">CI&amp;T</div><div class="cost-sub">3개월 프로젝트 · Unicorn SEO 최적화 · 확정</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--cit)" data-w="27"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--cit)">USD $38,880</div><div class="cost-period">Migration + Tech SEO 범위 대비 경쟁력 있음</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--otsv)">OTSV</div><div class="cost-sub">내부 팀 · 외부 예산 불필요</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--otsv)" data-w="5"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--ghost)">내부 비용</div><div class="cost-period">가장 비용 효율적</div></div>
+    </div>
+  </div>
+  <div class="caution-box" style="margin-top:18px">
+    <strong>연간 비교 참고:</strong> LG CNS를 동일 run-rate로 환산하면 연간 약 <strong>USD ~$450K</strong>입니다. CI&T는 3개월 고정 프로젝트 USD $38,880으로 확정 — Migration + Technical SEO 범위에서 경쟁력 있습니다. FPD Standard Plan SGD ~$118,900/년이 지속적인 서비스 범위 대비 가장 넓은 커버리지를 제공합니다.
+  </div>
+</div>
+
+<!-- 추천 -->
+<div id="recommend" class="section">
+  <div class="page-heading"><div class="kicker">추천 조합</div><h2>단일 벤더로 모든 것을 해결할 수 없습니다.</h2><p>Content SEO 효율화, Migration 안전성, GEO — 세 가지 핵심 과제를 해결하려면 조합이 필요합니다.</p></div>
+
+  <div class="rec-hero">
+    <div class="rec-label">최우선 추천</div>
+    <div class="rec-title">CI&amp;T + First Page Digital</div>
+    <div class="rec-sub">기술과 Migration은 CI&T가, 콘텐츠·GEO·링크는 FPD가 — 각자 최강 영역에 집중합니다.</div>
+    <div class="rec-combo">
+      <div class="rec-vtag" style="background:var(--cit-bg);color:var(--cit)">CI&amp;T</div>
+      <div class="rec-plus">+</div>
+      <div class="rec-vtag" style="background:var(--fpd-bg);color:var(--fpd)">First Page Digital</div>
+      <div class="rec-plus">+</div>
+      <div class="rec-vtag" style="background:var(--otsv-bg);color:var(--otsv)">OTSV (BAU)</div>
+    </div>
+    <div class="rec-rationale">
+      <div class="rat-item"><span class="rat-arrow">→</span><span>CI&T는 현재 사이트 관리팀으로 Unicorn Migration + 301 Redirect + Technical SEO를 최소 리스크로 처리. USD $38,880 확정.</span></div>
+      <div class="rat-item"><span class="rat-arrow">→</span><span>FPD가 콘텐츠를 직접 작성해 Lester를 생산에서 검수로 전환. GEO 트래킹과 Link Building도 FPD가 담당.</span></div>
+      <div class="rat-item"><span class="rat-arrow">→</span><span>OTSV는 CI&T 인수인계 후 BAU Technical SEO 유지. 역할 분리 명확, 중복 없음.</span></div>
+    </div>
+  </div>
+
+  <div class="rec-grid2">
+    <div class="rec-card2 alt">
+      <div class="rc2-label">2순위 추천</div>
+      <div class="rc2-title">OTSV + First Page Digital</div>
+      <div class="rc2-sub">비용 최적화 — 내부 기술팀 활용 + 외부 콘텐츠 전문가 조합.</div>
+      <div class="rc2-roles">
+        <div class="rc2-role" style="border-left-color:var(--otsv)"><span class="rl" style="color:var(--otsv)">OTSV</span>Technical SEO + Unicorn Migration BAU 처리 (기존 역할 유지)</div>
+        <div class="rc2-role" style="border-left-color:var(--fpd)"><span class="rl" style="color:var(--fpd)">FPD</span>Content SEO 제작 + GEO + Link Building + Migration SEO Audit</div>
+      </div>
+      <div class="rc2-cost">예상 비용: <span>내부비용 + SGD ~$118,900/년 (FPD Standard)</span><br>전제 조건: OTSV의 Migration 실행 역량 사전 확인 필요</div>
+    </div>
+    <div class="rec-card2">
+      <div class="rc2-label" style="color:var(--ghost)">단독 옵션</div>
+      <div class="rc2-title">FPD 단독</div>
+      <div class="rc2-sub">단일 외부 벤더 중 가장 넓은 커버리지. OTSV와 Technical SEO 협업.</div>
+      <div class="rc2-roles">
+        <div class="rc2-role" style="border-left-color:var(--fpd)"><span class="rl" style="color:var(--fpd)">FPD</span>Content SEO + GEO + Link Building + Migration Audit + 모니터링</div>
+        <div class="rc2-role" style="border-left-color:var(--otsv)"><span class="rl" style="color:var(--otsv)">OTSV</span>FPD Audit 기반 Technical 구현</div>
+      </div>
+      <div class="rc2-cost">예상 비용: <span>SGD ~$118,900/년</span> · 외부 단독 벤더 중 최고 가성비</div>
+    </div>
+  </div>
+
+  <div class="caution-box">
+    <strong>⚠ LG CNS 단독 선정은 비추천.</strong> $225K를 전략과 가이드에만 사용하는 것은 낮은 ROI입니다. GEO 필요성을 설득하는 자료로는 최고이지만, FPD의 NexSEO가 훨씬 낮은 비용으로 실행까지 커버합니다.<br><br>
+    <strong>CI&T 견적 USD $38,880 확정.</strong> CI&T + FPD 조합이 가장 균형 잡힌 선택입니다 — CI&T는 가장 잘 아는 Migration을 맡고, FPD는 다른 어떤 벤더도 실행 수준에서 해결하지 못하는 Content SEO와 GEO 공백을 채웁니다.
+  </div>
+</div>
+
+<footer>
+  <span>Ocean Network Express · SEO 벤더 비교 · 2026 · Confidential</span>
+  <span>OTSV · LG CNS · First Page Digital · CI&T</span>
+</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'scores' || id === 'cost') {
+    setTimeout(() => {
+      document.querySelectorAll('#' + id + ' .bar-fill[data-w], #' + id + ' .cost-bar-fill[data-w]').forEach(el => {
+        el.style.width = el.dataset.w + '%';
+      });
+    }, 80);
+  }
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('#scores .bar-fill[data-w]').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 350);
+});
+</script>
+</body>
+</html>
