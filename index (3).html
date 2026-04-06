@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Vendor Comparison — ONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --sand:#F7F4EF; --paper:#FDFCFA; --stone:#EDEAE3;
+  --ink:#1A1814; --ink2:#3D3A35; --ghost:#8C897F; --rule:#E2DDD6;
+  --otsv:#2563EB; --otsv-bg:#EFF6FF;
+  --lgcns:#DC2626; --lgcns-bg:#FFF1F2;
+  --fpd:#059669;  --fpd-bg:#ECFDF5;
+  --cit:#7C3AED;  --cit-bg:#F5F3FF;
+  --warn:#D97706; --warn-bg:#FFFBEB;
+}
+html { scroll-behavior:smooth; }
+body { font-family:'Instrument Sans',sans-serif; background:var(--sand); color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased; }
+
+nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(247,244,239,0.92); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--rule);
+  padding:0 40px; display:flex; align-items:center;
+  justify-content:space-between; height:56px;
+}
+.nav-brand { font-family:'Syne',sans-serif; font-weight:800; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:8px; }
+.nav-brand .dot { width:8px; height:8px; border-radius:50%; background:#DC2626; flex-shrink:0; }
+.nav-tabs { display:flex; gap:2px; background:var(--stone); border-radius:8px; padding:3px; }
+.nav-tab { padding:6px 14px; border-radius:6px; font-size:12.5px; font-weight:500; cursor:pointer; border:none; background:transparent; color:var(--ghost); transition:all .15s; font-family:'Instrument Sans',sans-serif; }
+.nav-tab.active { background:var(--paper); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.nav-tab:hover:not(.active) { color:var(--ink2); }
+.nav-meta { font-size:11.5px; color:var(--ghost); }
+
+.section { display:none; max-width:1160px; margin:0 auto; padding:44px 40px 80px; }
+.section.active { display:block; animation:fadeUp .25s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+.page-heading { margin-bottom:36px; }
+.kicker { font-size:10.5px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; color:var(--ghost); margin-bottom:8px; }
+.page-heading h2 { font-family:'Syne',sans-serif; font-size:34px; font-weight:800; letter-spacing:-.8px; color:var(--ink); line-height:1.1; }
+.page-heading p { margin-top:8px; font-size:14px; color:var(--ghost); }
+
+.vendor-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:32px; }
+.vcard { background:var(--paper); border:1.5px solid var(--rule); border-radius:14px; padding:20px 18px 16px; position:relative; overflow:hidden; transition:box-shadow .2s,border-color .2s; }
+.vcard:hover { box-shadow:0 6px 28px rgba(0,0,0,.07); border-color:#c8c3ba; }
+.vcard::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; }
+.vcard.otsv::after  { background:var(--otsv); }
+.vcard.lgcns::after { background:var(--lgcns); }
+.vcard.fpd::after   { background:var(--fpd); }
+.vcard.cit::after   { background:var(--cit); }
+.vcard-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:2px; }
+.otsv  .vcard-name { color:var(--otsv); }
+.lgcns .vcard-name { color:var(--lgcns); }
+.fpd   .vcard-name { color:var(--fpd); }
+.cit   .vcard-name { color:var(--cit); }
+.vcard-type   { font-size:10.5px; color:var(--ghost); margin-bottom:14px; }
+.vcard-price  { font-family:'Syne',sans-serif; font-size:19px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+.vcard-period { font-size:10.5px; color:var(--ghost); margin-bottom:12px; }
+.tag-row { display:flex; flex-wrap:wrap; gap:5px; }
+.tag { font-size:10px; font-weight:600; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+.tag-g  { background:var(--fpd-bg);   color:var(--fpd); }
+.tag-r  { background:var(--lgcns-bg); color:var(--lgcns); }
+.tag-b  { background:var(--otsv-bg);  color:var(--otsv); }
+.tag-p  { background:var(--cit-bg);   color:var(--cit); }
+.tag-y  { background:var(--warn-bg);  color:var(--warn); }
+.tag-gr { background:var(--stone);    color:var(--ghost); }
+
+.table-wrap { background:var(--paper); border:1.5px solid var(--rule); border-radius:16px; overflow:hidden; }
+.ctable { width:100%; border-collapse:collapse; font-size:13px; }
+.ctable th { padding:13px 16px; font-size:10.5px; font-weight:600; letter-spacing:.8px; text-transform:uppercase; color:var(--ghost); background:var(--sand); border-bottom:1px solid var(--rule); text-align:left; }
+.ctable th:first-child { width:190px; }
+.ctable th.h-otsv  { color:var(--otsv); }
+.ctable th.h-lgcns { color:var(--lgcns); }
+.ctable th.h-fpd   { color:var(--fpd); }
+.ctable th.h-cit   { color:var(--cit); }
+.ctable td { padding:13px 16px; border-bottom:1px solid var(--rule); vertical-align:top; line-height:1.5; font-size:12.5px; }
+.ctable tr:last-child td { border-bottom:none; }
+.ctable tr:hover td { background:#FAFAF7; }
+.row-label { font-weight:600; color:var(--ink2); font-size:12.5px; }
+.row-sub   { font-size:10px; color:var(--ghost); margin-top:2px; font-family:monospace; }
+.chip { display:inline-block; font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px; margin-bottom:4px; }
+.chip-g  { background:var(--fpd-bg);   color:var(--fpd); }
+.chip-r  { background:var(--lgcns-bg); color:var(--lgcns); }
+.chip-b  { background:var(--otsv-bg);  color:var(--otsv); }
+.chip-y  { background:var(--warn-bg);  color:var(--warn); }
+.chip-gr { background:var(--stone);    color:var(--ghost); }
+
+.score-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.score-card { background:var(--paper); border:1.5px solid var(--rule); border-radius:14px; padding:22px 18px; transition:box-shadow .2s; }
+.score-card:hover { box-shadow:0 6px 22px rgba(0,0,0,.07); }
+.score-card-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+.score-row { display:flex; align-items:center; gap:8px; margin-bottom:11px; }
+.score-row:last-child { margin-bottom:0; }
+.score-lbl { font-size:10.5px; color:var(--ghost); width:90px; flex-shrink:0; }
+.bar-bg    { flex:1; height:5px; background:var(--stone); border-radius:3px; overflow:hidden; }
+.bar-fill  { height:100%; border-radius:3px; width:0%; transition:width .9s cubic-bezier(.16,1,.3,1); }
+.score-num { font-size:10.5px; font-weight:700; width:24px; text-align:right; }
+
+.pc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.pc-card { background:var(--paper); border:1.5px solid var(--rule); border-radius:14px; overflow:hidden; }
+.pc-head { padding:13px 16px; display:flex; align-items:center; gap:8px; }
+.pc-dot  { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.pc-name { font-family:'Syne',sans-serif; font-size:13.5px; font-weight:700; }
+.pc-sec-label { font-size:9.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:7px 16px 5px; }
+.pros-label { color:var(--fpd);   background:var(--fpd-bg); }
+.cons-label { color:var(--lgcns); background:var(--lgcns-bg); }
+.pc-list { list-style:none; }
+.pc-list li { padding:7px 16px; font-size:11.5px; color:var(--ink2); border-bottom:1px solid var(--rule); display:flex; gap:7px; align-items:flex-start; line-height:1.45; }
+.pc-list li:last-child { border-bottom:none; }
+.arrow      { flex-shrink:0; font-size:9.5px; margin-top:2px; }
+.pros-arrow { color:var(--fpd); }
+.cons-arrow { color:var(--lgcns); }
+
+.cost-list { display:flex; flex-direction:column; gap:10px; }
+.cost-row { background:var(--paper); border:1.5px solid var(--rule); border-radius:12px; padding:15px 20px; display:grid; grid-template-columns:220px 1fr 170px; align-items:center; gap:20px; transition:box-shadow .2s; }
+.cost-row:hover { box-shadow:0 4px 16px rgba(0,0,0,.06); }
+.cost-name     { font-family:'Syne',sans-serif; font-size:13.5px; font-weight:700; }
+.cost-sub      { font-size:10.5px; color:var(--ghost); margin-top:2px; }
+.cost-bar-bg   { height:7px; background:var(--stone); border-radius:4px; overflow:hidden; }
+.cost-bar-fill { height:100%; border-radius:4px; width:0%; transition:width 1.1s cubic-bezier(.16,1,.3,1); }
+.cost-amount   { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; text-align:right; }
+.cost-period   { font-size:10px; color:var(--ghost); text-align:right; margin-top:2px; }
+
+.rec-hero { background:linear-gradient(135deg,#ECFDF5,#F0FDF4 50%,#F7FEE7); border:1.5px solid #A7F3D0; border-radius:18px; padding:32px 36px; margin-bottom:18px; position:relative; overflow:hidden; }
+.rec-hero::before { content:''; position:absolute; top:-40px; right:-40px; width:220px; height:220px; background:radial-gradient(circle,rgba(5,150,105,.07),transparent 70%); border-radius:50%; }
+.rec-label { font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--fpd); margin-bottom:8px; }
+.rec-title { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:var(--ink); letter-spacing:-.4px; margin-bottom:5px; }
+.rec-sub   { font-size:13.5px; color:var(--ghost); margin-bottom:22px; }
+.rec-combo { display:flex; align-items:center; gap:10px; margin-bottom:22px; flex-wrap:wrap; }
+.rec-vtag  { padding:7px 18px; border-radius:7px; font-family:'Syne',sans-serif; font-size:13px; font-weight:700; }
+.rec-plus  { font-size:18px; color:var(--ghost); }
+.rec-rationale { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.rat-item { background:rgba(255,255,255,.72); border:1px solid rgba(167,243,208,.5); border-radius:10px; padding:13px 14px; font-size:12px; color:var(--ink2); line-height:1.5; display:flex; gap:8px; }
+.rat-arrow { color:var(--fpd); font-size:11px; flex-shrink:0; margin-top:2px; }
+
+.rec-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
+.rec-card2 { background:var(--paper); border:1.5px solid var(--rule); border-radius:14px; padding:22px 24px; }
+.rec-card2.alt { background:linear-gradient(135deg,#EFF6FF,var(--paper)); border-color:#BFDBFE; }
+.rc2-label { font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--otsv); margin-bottom:7px; }
+.rc2-title { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color:var(--ink); margin-bottom:5px; }
+.rc2-sub   { font-size:12px; color:var(--ghost); margin-bottom:14px; }
+.rc2-roles { display:flex; flex-direction:column; gap:7px; }
+.rc2-role  { background:var(--sand); border-radius:8px; padding:9px 12px; font-size:11.5px; color:var(--ink2); display:flex; gap:9px; border-left:3px solid var(--rule); }
+.rc2-role .rl { font-weight:700; flex-shrink:0; }
+.rc2-cost  { margin-top:13px; padding-top:11px; border-top:1px solid var(--rule); font-size:11px; color:var(--ghost); }
+.rc2-cost span { color:var(--ink); font-weight:600; }
+
+.caution-box { background:var(--warn-bg); border:1.5px solid #FCD34D; border-radius:12px; padding:16px 20px; font-size:12.5px; color:#92400E; line-height:1.65; }
+.caution-box strong { color:var(--warn); }
+.eyebrow { font-size:10.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--ghost); margin-bottom:14px; }
+
+footer { border-top:1px solid var(--rule); padding:24px 40px; display:flex; justify-content:space-between; align-items:center; max-width:1160px; margin:0 auto; font-size:11.5px; color:var(--ghost); }
+
+@media (max-width:900px) {
+  .vendor-strip,.score-grid,.pc-grid { grid-template-columns:repeat(2,1fr); }
+  .rec-rationale,.rec-grid2 { grid-template-columns:1fr; }
+  .cost-row { grid-template-columns:1fr; }
+  nav { padding:0 16px; }
+  .nav-meta { display:none; }
+  .section { padding:28px 16px 60px; }
+  footer { padding:20px 16px; flex-direction:column; gap:6px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><div class="dot"></div>ONE · SEO Vendor Comparison</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('overview',this)">Overview</button>
+    <button class="nav-tab" onclick="show('scope',this)">Scope</button>
+    <button class="nav-tab" onclick="show('scores',this)">Scores</button>
+    <button class="nav-tab" onclick="show('proscons',this)">Pros &amp; Cons</button>
+    <button class="nav-tab" onclick="show('cost',this)">Cost</button>
+    <button class="nav-tab" onclick="show('recommend',this)">Recommendation</button>
+  </div>
+  <div class="nav-meta">4 vendors · 2026 · Confidential</div>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+  <div class="page-heading">
+    <div class="kicker">SEO Vendor Evaluation · ONE 2026</div>
+    <h2>Four Vendors, One Decision.</h2>
+    <p>Comparing OTSV, LG CNS, First Page Digital, and CI&T across scope, capability, and cost.</p>
+  </div>
+  <div class="vendor-strip">
+    <div class="vcard otsv">
+      <div class="vcard-name">OTSV</div>
+      <div class="vcard-type">In-house Technical Team</div>
+      <div class="vcard-price">Internal Cost</div>
+      <div class="vcard-period">BAU · No separate budget</div>
+      <div class="tag-row">
+        <span class="tag tag-b">Technical SEO ✓</span>
+        <span class="tag tag-r">Content SEO ✗</span>
+        <span class="tag tag-y">GEO △</span>
+        <span class="tag tag-y">Redirect △</span>
+      </div>
+    </div>
+    <div class="vcard lgcns">
+      <div class="vcard-name">LG CNS</div>
+      <div class="vcard-type">2nd Proposal · Strategy Consulting</div>
+      <div class="vcard-price">USD $225,291</div>
+      <div class="vcard-period">6 months · ex. GST · 5% discount applied</div>
+      <div class="tag-row">
+        <span class="tag tag-y">GEO △ (Strategy only)</span>
+        <span class="tag tag-y">No Implementation</span>
+        <span class="tag tag-gr">No Content Writing</span>
+      </div>
+    </div>
+    <div class="vcard fpd">
+      <div class="vcard-name">First Page Digital</div>
+      <div class="vcard-type">New Vendor · Full-service SEO Agency</div>
+      <div class="vcard-price">SGD $9,200 /mo</div>
+      <div class="vcard-period">12 months + Migration SGD $8,500 one-off</div>
+      <div class="tag-row">
+        <span class="tag tag-g">Content SEO ✓✓</span>
+        <span class="tag tag-g">GEO ✓</span>
+        <span class="tag tag-g">Link Building ✓</span>
+        <span class="tag tag-g">Migration ✓</span>
+      </div>
+    </div>
+    <div class="vcard cit">
+      <div class="vcard-name">CI&amp;T</div>
+      <div class="vcard-type">Current Web Vendor · Dev-Heavy</div>
+      <div class="vcard-price">USD $38,880</div>
+      <div class="vcard-period">3 months · SEO Optimization for Unicorn</div>
+      <div class="tag-row">
+        <span class="tag tag-p">Technical SEO ✓✓</span>
+        <span class="tag tag-p">Migration ✓✓</span>
+        <span class="tag tag-p">Highest Site Knowledge</span>
+      </div>
+    </div>
+  </div>
+  <div class="eyebrow">Side-by-side summary</div>
+  <div class="table-wrap">
+    <table class="ctable">
+      <thead><tr><th>Criteria</th><th class="h-otsv">OTSV</th><th class="h-lgcns">LG CNS</th><th class="h-fpd">First Page Digital</th><th class="h-cit">CI&amp;T</th></tr></thead>
+      <tbody>
+        <tr><td><div class="row-label">Role</div></td><td>In-house platform owner</td><td>SEO strategy consulting</td><td>Full-service SEO agency</td><td>Web dev + SEO implementation</td></tr>
+        <tr><td><div class="row-label">Technical SEO</div><div class="row-sub">Implementation included?</div></td><td><span class="chip chip-g">Direct impl.</span><br>Sitemap, Schema, SSR/CSR, Core Web Vitals, URL structure</td><td><span class="chip chip-y">Guide only</span><br>Audit + How-to. OTSV implements</td><td><span class="chip chip-y">Consultancy</span><br>Audit + guidance; ONE dev team implements</td><td><span class="chip chip-g">Direct impl.</span><br>Crawl, canonical, hreflang, rendering, CWV — full coverage</td></tr>
+        <tr><td><div class="row-label">Content SEO</div><div class="row-sub">Actual content creation?</div></td><td><span class="chip chip-r">Not in scope</span><br>Explicitly excluded — external specialist needed</td><td><span class="chip chip-y">Strategy only</span><br>GEO keyword guide only — no writing</td><td><span class="chip chip-g">Direct creation</span><br>60–100 credits/year. Service pages, blogs, informational content</td><td><span class="chip chip-y">Limited</span><br>Top 20 pages only. Meta/heading/body optimization</td></tr>
+        <tr><td><div class="row-label">GEO / AI Search</div><div class="row-sub">Specificity of approach</div></td><td><span class="chip chip-y">Foundation only</span><br>GEO/AEO readiness mentioned — no execution plan</td><td><span class="chip chip-y">Strategy only △</span><br>Best data case (LLM 362% YoY). GEO checklist + A/B test — but no execution.</td><td><span class="chip chip-g">Actionable</span><br>NexSEO — 50 AI prompts tracked, entity research, AI visibility dashboard. SingSaver case study.</td><td><span class="chip chip-y">Partial</span><br>FAQ Schema for GEO. Structural optimization only.</td></tr>
+        <tr><td><div class="row-label">301 Redirect / Migration</div><div class="row-sub">Legacy → Unicorn</div></td><td><span class="chip chip-g">BAU</span><br>Handled as part of platform BAU</td><td><span class="chip chip-y">Guide only</span><br>301 URL mapping guide. OTSV implements.</td><td><span class="chip chip-g">Included</span><br>SGD $8,500 one-off (2 months). Pre / Go-live / Post-live.</td><td><span class="chip chip-g">Most detailed</span><br>Pattern-based automation, zero-hop redirection, 100% URL coverage</td></tr>
+        <tr><td><div class="row-label">Content Efficiency</div><div class="row-sub">Reduces Lester's review burden?</div></td><td><span class="chip chip-r">Unresolved</span></td><td><span class="chip chip-y">Partial</span><br>Strategy guide only — burden unchanged</td><td><span class="chip chip-g">Direct creation</span><br>FPD writes → Lester reviews. E-E-A-T expert interview process.</td><td><span class="chip chip-y">Limited</span><br>Top 20 pages only. No new content.</td></tr>
+        <tr><td><div class="row-label">Link Building</div></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-g">Included</span><br>160–250 credits/year. Maritime niche targeting.</td><td><span class="chip chip-r">None</span></td></tr>
+        <tr><td><div class="row-label">Timeline</div></td><td>FY2026 BAU</td><td>6 months</td><td>12-month campaign + 2-month migration</td><td>3 months (pre + post-launch)</td></tr>
+        <tr><td><div class="row-label">Cost</div></td>
+          <td style="color:var(--otsv);font-weight:600">Internal only</td>
+          <td style="color:var(--lgcns);font-weight:600">USD $225,291<br><span style="font-size:11px;color:var(--ghost);font-weight:400">6 mo · ex. GST</span></td>
+          <td style="color:var(--fpd);font-weight:600">SGD ~$118,900 /yr<br><span style="font-size:11px;color:var(--ghost);font-weight:400">$9,200/mo × 12 + $8,500 migration</span></td>
+          <td style="color:var(--cit);font-weight:600">USD $38,880<br><span style="font-size:11px;color:var(--ghost);font-weight:400">3-month project · confirmed</span></td>
+        </tr>
+        <tr><td><div class="row-label">Site Familiarity</div></td><td><span class="chip chip-g">Highest</span> Internal team</td><td><span class="chip chip-g">High</span> Prior collaboration</td><td><span class="chip chip-y">Medium</span> New vendor, detailed pre-analysis</td><td><span class="chip chip-g">Highest</span> Current site manager</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SCOPE -->
+<div id="scope" class="section">
+  <div class="page-heading"><div class="kicker">Scope Matrix</div><h2>What each vendor covers.</h2><p>Detailed breakdown of coverage and execution approach per SEO workstream.</p></div>
+  <div class="table-wrap">
+    <table class="ctable">
+      <thead><tr><th>SEO Item</th><th class="h-otsv">OTSV</th><th class="h-lgcns">LG CNS</th><th class="h-fpd">FPD</th><th class="h-cit">CI&amp;T</th></tr></thead>
+      <tbody>
+        <tr><td><div class="row-label">Sitemap / Robots.txt</div></td><td><span class="chip chip-g">Implement</span></td><td><span class="chip chip-y">Guide</span></td><td><span class="chip chip-y">Audit + Guide</span></td><td><span class="chip chip-g">Implement</span></td></tr>
+        <tr><td><div class="row-label">Schema / Structured Data</div></td><td><span class="chip chip-g">Implement</span></td><td><span class="chip chip-y">Guide</span></td><td><span class="chip chip-y">Guide</span></td><td><span class="chip chip-g">Implement</span></td></tr>
+        <tr><td><div class="row-label">Core Web Vitals (LCP, CLS)</div></td><td><span class="chip chip-g">Implement</span></td><td><span class="chip chip-y">Monitor</span></td><td><span class="chip chip-y">Audit</span></td><td><span class="chip chip-g">Implement</span></td></tr>
+        <tr><td><div class="row-label">SSR / CSR Rendering</div></td><td><span class="chip chip-g">Implement</span></td><td><span class="chip chip-gr">N/A</span></td><td><span class="chip chip-gr">N/A</span></td><td><span class="chip chip-g">Implement</span></td></tr>
+        <tr><td><div class="row-label">Hreflang / Multilingual</div></td><td><span class="chip chip-y">Not mentioned</span></td><td><span class="chip chip-y">Guide</span></td><td><span class="chip chip-y">Audit + Guide</span></td><td><span class="chip chip-g">Implement</span></td></tr>
+        <tr><td><div class="row-label">Keyword Research</div></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-y">GEO only</span></td><td><span class="chip chip-g">300 keywords</span></td><td><span class="chip chip-y">Intent analysis</span></td></tr>
+        <tr><td><div class="row-label">Content Writing</div></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-g">60–100 pieces/yr</span></td><td><span class="chip chip-r">None</span></td></tr>
+        <tr><td><div class="row-label">AI Visibility Tracking</div></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-y">Strategy only</span></td><td><span class="chip chip-g">Dashboard provided</span></td><td><span class="chip chip-r">None</span></td></tr>
+        <tr><td><div class="row-label">Competitor Analysis</div></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-g">Maersk benchmarking</span></td><td><span class="chip chip-g">Ahrefs-based in-depth</span></td><td><span class="chip chip-r">None</span></td></tr>
+        <tr><td><div class="row-label">Monitoring / Reporting</div></td><td><span class="chip chip-y">Technical KPIs</span></td><td><span class="chip chip-g">Monthly SEO monitoring</span></td><td><span class="chip chip-g">Monthly + Quarterly</span></td><td><span class="chip chip-y">Post-launch 4–6 wks</span></td></tr>
+        <tr><td><div class="row-label">301 Redirect Coverage</div></td><td><span class="chip chip-g">BAU</span></td><td><span class="chip chip-y">Guide only</span></td><td><span class="chip chip-g">Pre/Go/Post-live</span></td><td><span class="chip chip-g">Pattern automation</span></td></tr>
+        <tr><td><div class="row-label">Link Building</div></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-r">None</span></td><td><span class="chip chip-g">Maritime niche outreach</span></td><td><span class="chip chip-r">None</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SCORES -->
+<div id="scores" class="section">
+  <div class="page-heading"><div class="kicker">Evaluation Scores</div><h2>Rated across six dimensions.</h2><p>Out of 5 — based on proposal depth, execution capability, and relevance to ONE's priorities.</p></div>
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--otsv)">OTSV</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="90"></div></div><span class="score-num" style="color:var(--otsv)">4.5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="0"></div></div><span class="score-num" style="color:var(--ghost)">0</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="20"></div></div><span class="score-num" style="color:var(--otsv)">1</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="80"></div></div><span class="score-num" style="color:var(--otsv)">4</span></div>
+      <div class="score-row"><span class="score-lbl">Cost Efficiency</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="100"></div></div><span class="score-num" style="color:var(--otsv)">5</span></div>
+      <div class="score-row"><span class="score-lbl">Site Knowledge</span><div class="bar-bg"><div class="bar-fill" style="background:var(--otsv)" data-w="100"></div></div><span class="score-num" style="color:var(--otsv)">5</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--lgcns)">LG CNS</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="50"></div></div><span class="score-num" style="color:var(--lgcns)">2.5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="40"></div></div><span class="score-num" style="color:var(--lgcns)">2</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="50"></div></div><span class="score-num" style="color:var(--lgcns)">2.5</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="40"></div></div><span class="score-num" style="color:var(--lgcns)">2</span></div>
+      <div class="score-row"><span class="score-lbl">Cost Efficiency</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="20"></div></div><span class="score-num" style="color:var(--lgcns)">1</span></div>
+      <div class="score-row"><span class="score-lbl">Site Knowledge</span><div class="bar-bg"><div class="bar-fill" style="background:var(--lgcns)" data-w="80"></div></div><span class="score-num" style="color:var(--lgcns)">4</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--fpd)">First Page Digital</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="70"></div></div><span class="score-num" style="color:var(--fpd)">3.5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="100"></div></div><span class="score-num" style="color:var(--fpd)">5</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="80"></div></div><span class="score-num" style="color:var(--fpd)">4</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="70"></div></div><span class="score-num" style="color:var(--fpd)">3.5</span></div>
+      <div class="score-row"><span class="score-lbl">Cost Efficiency</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="80"></div></div><span class="score-num" style="color:var(--fpd)">4</span></div>
+      <div class="score-row"><span class="score-lbl">Site Knowledge</span><div class="bar-bg"><div class="bar-fill" style="background:var(--fpd)" data-w="50"></div></div><span class="score-num" style="color:var(--fpd)">2.5</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-title" style="color:var(--cit)">CI&amp;T</div>
+      <div class="score-row"><span class="score-lbl">Technical SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="100"></div></div><span class="score-num" style="color:var(--cit)">5</span></div>
+      <div class="score-row"><span class="score-lbl">Content SEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="40"></div></div><span class="score-num" style="color:var(--cit)">2</span></div>
+      <div class="score-row"><span class="score-lbl">GEO</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="40"></div></div><span class="score-num" style="color:var(--cit)">2</span></div>
+      <div class="score-row"><span class="score-lbl">Migration</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="100"></div></div><span class="score-num" style="color:var(--cit)">5</span></div>
+      <div class="score-row"><span class="score-lbl">Cost Efficiency</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="70"></div></div><span class="score-num" style="color:var(--cit)">3.5</span></div>
+      <div class="score-row"><span class="score-lbl">Site Knowledge</span><div class="bar-bg"><div class="bar-fill" style="background:var(--cit)" data-w="100"></div></div><span class="score-num" style="color:var(--cit)">5</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROS & CONS -->
+<div id="proscons" class="section">
+  <div class="page-heading"><div class="kicker">Strengths &amp; Weaknesses</div><h2>Where each vendor excels — and falls short.</h2></div>
+  <div class="pc-grid">
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--otsv-bg)"><div class="pc-dot" style="background:var(--otsv)"></div><div class="pc-name" style="color:var(--otsv)">OTSV</div></div>
+      <div class="pc-sec-label pros-label">Strengths</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>Full Technical SEO implementation in-house</li>
+        <li><span class="arrow pros-arrow">↑</span>Deep platform knowledge — no onboarding needed</li>
+        <li><span class="arrow pros-arrow">↑</span>Zero additional external budget</li>
+        <li><span class="arrow pros-arrow">↑</span>Clear RACI framework provided</li>
+        <li><span class="arrow pros-arrow">↑</span>SEO embedded directly into BAU releases</li>
+      </ul>
+      <div class="pc-sec-label cons-label">Weaknesses</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Content SEO explicitly out of scope</li>
+        <li><span class="arrow cons-arrow">↓</span>No SEO specialist — purely engineering view</li>
+        <li><span class="arrow cons-arrow">↓</span>No GEO execution plan</li>
+        <li><span class="arrow cons-arrow">↓</span>No keyword research or competitor analysis</li>
+      </ul>
+    </div>
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--lgcns-bg)"><div class="pc-dot" style="background:var(--lgcns)"></div><div class="pc-name" style="color:var(--lgcns)">LG CNS</div></div>
+      <div class="pc-sec-label pros-label">Strengths</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>Best data-driven GEO rationale — LLM traffic 362% YoY</li>
+        <li><span class="arrow pros-arrow">↑</span>Competitor GEO gap clearly quantified</li>
+        <li><span class="arrow pros-arrow">↑</span>GEO checklist + A/B test methodology provided</li>
+        <li><span class="arrow pros-arrow">↑</span>Prior collaboration — understands ONE's context</li>
+      </ul>
+      <div class="pc-sec-label cons-label">Weaknesses</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Highest cost ($225K / 6 months)</li>
+        <li><span class="arrow cons-arrow">↓</span>Strategy only — all implementation falls on OTSV</li>
+        <li><span class="arrow cons-arrow">↓</span>No content writing — Lester's burden unchanged</li>
+        <li><span class="arrow cons-arrow">↓</span>No 301 redirect implementation support</li>
+        <li><span class="arrow cons-arrow">↓</span>No link building</li>
+      </ul>
+    </div>
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--fpd-bg)"><div class="pc-dot" style="background:var(--fpd)"></div><div class="pc-name" style="color:var(--fpd)">First Page Digital</div></div>
+      <div class="pc-sec-label pros-label">Strengths</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>Content produced directly — reduces Lester's burden</li>
+        <li><span class="arrow pros-arrow">↑</span>Only vendor with Link Building included</li>
+        <li><span class="arrow pros-arrow">↑</span>NexSEO tracks + acts on AI search visibility</li>
+        <li><span class="arrow pros-arrow">↑</span>Proven GEO results — SingSaver case study</li>
+        <li><span class="arrow pros-arrow">↑</span>Migration clearly scoped as a one-off fee</li>
+        <li><span class="arrow pros-arrow">↑</span>Widest service range per dollar spent</li>
+      </ul>
+      <div class="pc-sec-label cons-label">Weaknesses</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Technical implementation needs ONE dev team</li>
+        <li><span class="arrow cons-arrow">↓</span>Shipping domain expertise unverified</li>
+        <li><span class="arrow cons-arrow">↓</span>New vendor — site learning curve expected</li>
+      </ul>
+    </div>
+    <div class="pc-card">
+      <div class="pc-head" style="background:var(--cit-bg)"><div class="pc-dot" style="background:var(--cit)"></div><div class="pc-name" style="color:var(--cit)">CI&amp;T</div></div>
+      <div class="pc-sec-label pros-label">Strengths</div>
+      <ul class="pc-list">
+        <li><span class="arrow pros-arrow">↑</span>Current site manager — zero knowledge gap</li>
+        <li><span class="arrow pros-arrow">↑</span>Most detailed 301 redirect plan (pattern automation)</li>
+        <li><span class="arrow pros-arrow">↑</span>Broadest Technical SEO implementation scope</li>
+        <li><span class="arrow pros-arrow">↑</span>Handles SSR/CSR rendering directly</li>
+        <li><span class="arrow pros-arrow">↑</span>Lowest Unicorn migration risk</li>
+        <li><span class="arrow pros-arrow">↑</span>Competitive quote: USD $38,880 (3 months)</li>
+      </ul>
+      <div class="pc-sec-label cons-label">Weaknesses</div>
+      <ul class="pc-list">
+        <li><span class="arrow cons-arrow">↓</span>Content SEO limited to top 20 pages only</li>
+        <li><span class="arrow cons-arrow">↓</span>GEO strategy weak (FAQ schema only)</li>
+        <li><span class="arrow cons-arrow">↓</span>No link building</li>
+        <li><span class="arrow cons-arrow">↓</span>3-month scope — long-term SEO growth unclear</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- COST -->
+<div id="cost" class="section">
+  <div class="page-heading"><div class="kicker">Investment Overview</div><h2>Cost comparison across vendors.</h2><p>External vendor costs only. GST excluded.</p></div>
+  <div class="cost-list">
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--lgcns)">LG CNS</div><div class="cost-sub">6-month project · 5% goodwill discount applied</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--lgcns)" data-w="100"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--lgcns)">USD $225,291</div><div class="cost-period">≈ USD $37,500 / month</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--fpd)">FPD — Growth Plan</div><div class="cost-sub">12-month retainer · SGD $12,300/month</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--fpd)" data-w="65"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--fpd)">SGD $147,600</div><div class="cost-period">12 months total</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--fpd)">FPD — Standard Plan</div><div class="cost-sub">12-month retainer + SGD $8,500 migration one-off</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--fpd)" data-w="53"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--fpd)">SGD ~$118,900</div><div class="cost-period">Best value per scope</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--cit)">CI&amp;T</div><div class="cost-sub">3-month project · SEO Optimization for Unicorn · confirmed</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--cit)" data-w="27"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--cit)">USD $38,880</div><div class="cost-period">Competitive for migration + tech scope</div></div>
+    </div>
+    <div class="cost-row">
+      <div><div class="cost-name" style="color:var(--otsv)">OTSV</div><div class="cost-sub">In-house team · no external budget required</div></div>
+      <div><div class="cost-bar-bg"><div class="cost-bar-fill" style="background:var(--otsv)" data-w="5"></div></div></div>
+      <div><div class="cost-amount" style="color:var(--ghost)">Internal only</div><div class="cost-period">Most cost-efficient option</div></div>
+    </div>
+  </div>
+  <div class="caution-box" style="margin-top:18px">
+    <strong>Annual comparison note:</strong> LG CNS at the same run-rate ≈ <strong>USD ~$450K/year</strong>. CI&T is a fixed 3-month project at USD $38,880 — competitive for migration + Technical SEO. FPD Standard at SGD ~$118,900/yr offers the widest ongoing coverage.
+  </div>
+</div>
+
+<!-- RECOMMENDATION -->
+<div id="recommend" class="section">
+  <div class="page-heading"><div class="kicker">Recommended Approach</div><h2>No single vendor covers everything.</h2><p>The three core challenges — Content SEO efficiency, Migration safety, and GEO — point toward a combined approach.</p></div>
+  <div class="rec-hero">
+    <div class="rec-label">Top Recommendation</div>
+    <div class="rec-title">CI&amp;T + First Page Digital</div>
+    <div class="rec-sub">Technical excellence from CI&T. Content, GEO, and links from FPD. Each vendor in their strongest lane.</div>
+    <div class="rec-combo">
+      <div class="rec-vtag" style="background:var(--cit-bg);color:var(--cit)">CI&amp;T</div>
+      <div class="rec-plus">+</div>
+      <div class="rec-vtag" style="background:var(--fpd-bg);color:var(--fpd)">First Page Digital</div>
+      <div class="rec-plus">+</div>
+      <div class="rec-vtag" style="background:var(--otsv-bg);color:var(--otsv)">OTSV (BAU)</div>
+    </div>
+    <div class="rec-rationale">
+      <div class="rat-item"><span class="rat-arrow">→</span><span>CI&T handles Unicorn migration + 301 redirects + Technical SEO — minimum risk as current site manager. USD $38,880 confirmed.</span></div>
+      <div class="rat-item"><span class="rat-arrow">→</span><span>FPD writes content directly, removing Lester from production. FPD also owns GEO tracking and link building.</span></div>
+      <div class="rat-item"><span class="rat-arrow">→</span><span>OTSV maintains BAU Technical SEO after CI&T handover. Clear role separation, zero overlap.</span></div>
+    </div>
+  </div>
+  <div class="rec-grid2">
+    <div class="rec-card2 alt">
+      <div class="rc2-label">2nd Recommendation</div>
+      <div class="rc2-title">OTSV + First Page Digital</div>
+      <div class="rc2-sub">Budget-optimized — leverage internal tech, add FPD for content and GEO.</div>
+      <div class="rc2-roles">
+        <div class="rc2-role" style="border-left-color:var(--otsv)"><span class="rl" style="color:var(--otsv)">OTSV</span>Technical SEO + Unicorn Migration as BAU (existing role, unchanged)</div>
+        <div class="rc2-role" style="border-left-color:var(--fpd)"><span class="rl" style="color:var(--fpd)">FPD</span>Content SEO creation + GEO + Link Building + Migration SEO audit</div>
+      </div>
+      <div class="rc2-cost">Est. cost: <span>Internal + SGD ~$118,900/yr (FPD Standard)</span><br>Prerequisite: OTSV's migration execution capability confirmed</div>
+    </div>
+    <div class="rec-card2">
+      <div class="rc2-label" style="color:var(--ghost)">Standalone Option</div>
+      <div class="rc2-title">FPD Only</div>
+      <div class="rc2-sub">Widest single-vendor coverage. Pairs with OTSV for Technical SEO implementation.</div>
+      <div class="rc2-roles">
+        <div class="rc2-role" style="border-left-color:var(--fpd)"><span class="rl" style="color:var(--fpd)">FPD</span>Content SEO + GEO + Link Building + Migration audit + monitoring</div>
+        <div class="rc2-role" style="border-left-color:var(--otsv)"><span class="rl" style="color:var(--otsv)">OTSV</span>Technical implementation based on FPD's audit and guidance</div>
+      </div>
+      <div class="rc2-cost">Est. cost: <span>SGD ~$118,900/yr</span> · Most cost-efficient external-only option</div>
+    </div>
+  </div>
+  <div class="caution-box">
+    <strong>⚠ LG CNS standalone is not recommended.</strong> Paying USD $225K for strategy and guidance only — with no implementation — delivers low ROI. FPD's NexSEO can execute on GEO at a fraction of the cost.<br><br>
+    <strong>CI&T quote confirmed at USD $38,880.</strong> CI&T + FPD is the most balanced combination — CI&T covers the high-risk migration work it knows best, while FPD fills the content and GEO gap that no other vendor addresses at execution level.
+  </div>
+</div>
+
+<footer>
+  <span>Ocean Network Express · SEO Vendor Comparison · 2026 · Confidential</span>
+  <span>OTSV · LG CNS · First Page Digital · CI&T</span>
+</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'scores' || id === 'cost') {
+    setTimeout(() => {
+      document.querySelectorAll('#' + id + ' .bar-fill[data-w], #' + id + ' .cost-bar-fill[data-w]').forEach(el => {
+        el.style.width = el.dataset.w + '%';
+      });
+    }, 80);
+  }
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('#scores .bar-fill[data-w]').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 350);
+});
+</script>
+</body>
+</html>
